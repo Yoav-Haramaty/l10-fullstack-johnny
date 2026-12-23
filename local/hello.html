@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בתוך המחשב של ג'וני</title>
+<style>
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #12343b; color: #f6f1e4;
+         font: 1.125rem/1.6 "Segoe UI", system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; }
+  h1 { font-size: clamp(1.75rem, 7vw, 3rem); line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+  time { display: block; margin: 28px 0; font-size: clamp(3rem, 16vw, 6rem); font-weight: 700; line-height: 1;
+         font-variant-numeric: tabular-nums; direction: ltr; color: #ffc857; }
+  p { margin: 0 auto; max-width: 34ch; }
+</style>
+</head>
+<body>
+<main>
+  <h1>אתם עכשיו בתוך המחשב הנייד שלי</h1>
+  <p>הדף הזה לא נמצא בענן. הוא מגיע אליכם דרך מנהרה, וייעלם כשאסגור אותה.</p>
+  <time id="clock">--:--:--</time>
+  <p lang="en" dir="ltr">You are now inside my laptop</p>
+</main>
+<script>
+  const clock = document.getElementById("clock");
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString("he-IL", { hour12: false }); };
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

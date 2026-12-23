@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ג'וני, סוכן הנסיעות שלי</title>
+<meta name="description" content="ג'וני הוא סוכן AI לנסיעות לחו&quot;ל. שאלו אותו אם יש אגוזים במנה, והוא יבדוק מול המטבח.">
+<style>
+  :root {
+    --ink: #12343b; --soft: #47636a; --sky: #dcebea; --paper: #fffdf7; --line: #b9cfce;
+    --sun: #ffc857; --yes: #b3261e; --no: #1c6b45;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sky); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  .wrap { width: min(100% - 32px, 960px); margin-inline: auto; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { text-wrap: balance; line-height: 1.15; }
+
+  header { background: var(--ink); color: var(--paper); padding: 56px 0 96px; }
+  h1 { font-size: clamp(2.25rem, 8vw, 4rem); font-weight: 700; }
+  header p { margin-top: 16px; max-width: 46ch; font-size: 1.1875rem; }
+  h2 { font-size: 1.625rem; margin-bottom: 8px; }
+
+  .menu { margin-top: -56px; display: grid; gap: 16px; list-style: none; padding: 0; }
+  .ticket { display: grid; grid-template-columns: 1fr 232px; background: var(--paper); border-radius: 14px; }
+  .trip { padding: 24px; min-width: 0; }
+  .route { color: var(--soft); }
+  .ticket h3 { font-size: 1.625rem; line-height: 1.25; }
+  .about { margin-top: 4px; max-width: 48ch; }
+  .stub { padding: 24px; border-inline-start: 2px dashed var(--line); display: grid; align-content: center; }
+  button { font: inherit; font-weight: 700; min-height: 48px; padding: 8px 16px; border: 0; border-radius: 10px;
+           background: var(--sun); color: var(--ink); cursor: pointer; }
+  button:hover { background: #ffb81f; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  button[disabled] { opacity: .65; cursor: progress; }
+
+  .reply:not(:empty) { margin-top: 20px; }
+  .stamp { display: inline-block; padding: 2px 14px; border: 3px solid; border-radius: 8px; font-size: 1.25rem; font-weight: 700; rotate: -3deg; }
+  .stamp.yes { color: var(--yes); } .stamp.no { color: var(--no); }
+  .reply p { margin-top: 10px; }
+  .fail { color: var(--yes); font-weight: 600; }
+  details { margin-top: 8px; color: var(--soft); }
+  summary { cursor: pointer; width: fit-content; }
+  pre { margin: 8px 0 0; padding: 12px; background: var(--sky); color: var(--ink); border-radius: 8px; direction: ltr; text-align: left;
+        white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.5 Consolas, ui-monospace, monospace; }
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp { animation: press .22s ease-out; }
+    @keyframes press { from { transform: scale(1.5); opacity: 0; } }
+  }
+
+  .plan { padding: 64px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .plan p + p { margin-top: 12px; }
+  dl { margin: 0; } dt { font-weight: 700; } dd { margin: 0 0 14px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--soft); }
+
+  @media (max-width: 680px) {
+    header { padding: 40px 0 88px; }
+    .ticket, .plan { grid-template-columns: 1fr; }
+    .stub { border-inline-start: 0; border-top: 2px dashed var(--line); padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>ג'וני, סוכן הנסיעות שלי</h1>
+    <p>ג'וני הוא סוכן AI שמתכנן טיולים לחו"ל. היום הוא עוזר לכם לאכול בבטחה: שאלו אותו על מנה, והוא יבדוק מול המטבח.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul class="menu" id="menu" aria-label="תפריט"></ul>
+
+  <div class="plan">
+    <section>
+      <h2>מה ג'וני יעשה</h2>
+      <p>הוא יקבל תקציב, תאריכים והעדפות, ויחזיר מסלול שאפשר להזמין: טיסות, לינה ומסעדות שמתאימות גם לאלרגיות.</p>
+      <p>הוא מציע ומשווה. את ההזמנה והתשלום מאשר תמיד אדם.</p>
+    </section>
+    <section>
+      <h2>שלושת הכלים שהוא יצטרך</h2>
+      <dl>
+        <dt>חיפוש טיסות ומלונות</dt><dd>כדי לעבוד עם מחירים וזמינות עדכניים.</dd>
+        <dt>יומן, בקריאה בלבד</dt><dd>כדי למצוא תאריכים פנויים בלי לשנות דבר.</dd>
+        <dt>מאגר מסעדות ואלרגנים</dt><dd>כדי לענות על שאלות כמו זו שלמעלה.</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">תרגיל כיתה 10 בקורס בינה מלאכותית יוצרת. הדגמה בלבד: באלרגיה אמיתית שואלים את המסעדה.</div></footer>
+
+<script>
+  // The dining room knows the menu, not the ingredients. The kitchen (a Worker) answers.
+  const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const KITCHEN_URL = LOCAL ? "http://127.0.0.1:8787/" : "https://johnny-kitchen.olive-suitcase.workers.dev/";
+
+  const MENU = [
+    { id: 1, name: "בקלאווה", city: "איסטנבול", about: "שכבות בצק דקיקות בסירופ, ישר מהמגש." },
+    { id: 2, name: "פיצה מרגריטה", city: "נאפולי", about: "תשעים שניות בתנור עצים, ואוכלים ביד." },
+    { id: 3, name: "מקרון", city: "פריז", about: "עוגייה קטנה וצבעונית במילוי קרם." },
+  ];
+
+  const el = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+
+  async function askKitchen(id, button, reply) {
+    button.disabled = true;
+    button.textContent = "שואל את המטבח…";
+    try {
+      const res = await fetch(`${KITCHEN_URL}?dish=${id}`, { signal: AbortSignal.timeout(10000) });
+      const slip = await res.json();
+      if (!res.ok) throw new Error(slip.error);
+      reply.replaceChildren(
+        el("span", { className: `stamp ${slip.nuts ? "yes" : "no"}`, textContent: slip.nuts ? "יש אגוזים" : "אין אגוזים" }),
+        el("p", { textContent: slip.answer }),
+        el("details", {}, el("summary", { textContent: "פתק ההזמנה מהשרת (JSON)" }), el("pre", { textContent: JSON.stringify(slip, null, 2) })),
+      );
+    } catch (error) {
+      console.error(error);
+      reply.replaceChildren(el("p", { className: "fail", textContent: "המטבח לא ענה. בדקו את החיבור ונסו שוב." }));
+    } finally {
+      button.disabled = false;
+      button.textContent = "יש בזה אגוזים?";
+    }
+  }
+
+  for (const dish of MENU) {
+    const reply = el("div", { className: "reply" });
+    reply.setAttribute("aria-live", "polite");
+    const button = el("button", { type: "button", textContent: "יש בזה אגוזים?" });
+    button.setAttribute("aria-label", `יש אגוזים ב${dish.name}?`);
+    button.addEventListener("click", () => askKitchen(dish.id, button, reply));
+    document.getElementById("menu").append(
+      el("li", { className: "ticket" },
+        el("div", { className: "trip" },
+          el("p", { className: "route", textContent: `תל אביב ← ${dish.city}` }),
+          el("h3", { textContent: dish.name }),
+          el("p", { className: "about", textContent: dish.about }),
+          reply),
+        el("div", { className: "stub" }, button)),
+    );
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+cloudflared.exe
+*.exe
+.env
+.env.*
+.dev.vars
+*.log
+.wrangler/
+node_modules/
